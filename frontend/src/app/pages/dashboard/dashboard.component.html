@@ -1,0 +1,81 @@
+<div class="space-y-8 animate-fade-in relative z-10">
+    <header>
+        <h2 class="text-3xl font-bold text-white mb-2">Overview</h2>
+        <p class="text-slate-400">Voici un aperçu de l'état actuel de la scolarité.</p>
+    </header>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Total Students -->
+        <div
+            class="bg-darkCard/60 backdrop-blur-xl border border-slate-700/50 p-6 rounded-2xl shadow-xl transform transition-all duration-300 hover:-translate-y-2 hover:shadow-blue-500/20 hover:border-blue-500/50 group">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-slate-400 font-medium group-hover:text-slate-300">Total Étudiants</h3>
+                <div class="w-10 h-10 rounded-full bg-blue-500/20 text-blue-400 flex justify-center items-center">
+                    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                        </path>
+                    </svg>
+                </div>
+            </div>
+            <p class="text-4xl font-bold text-white drop-shadow-lg">{{ stats.totalStudents }}</p>
+        </div>
+
+        <!-- Total Teachers -->
+        <div
+            class="bg-darkCard/60 backdrop-blur-xl border border-slate-700/50 p-6 rounded-2xl shadow-xl transform transition-all duration-300 hover:-translate-y-2 hover:shadow-purple-500/20 hover:border-purple-500/50 group">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-slate-400 font-medium group-hover:text-slate-300">Professeurs</h3>
+                <div class="w-10 h-10 rounded-full bg-purple-500/20 text-purple-400 flex justify-center items-center">
+                    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                        </path>
+                    </svg>
+                </div>
+            </div>
+            <p class="text-4xl font-bold text-white drop-shadow-lg">{{ stats.totalTeachers }}</p>
+        </div>
+
+        <!-- Total Courses -->
+        <div
+            class="bg-darkCard/60 backdrop-blur-xl border border-slate-700/50 p-6 rounded-2xl shadow-xl transform transition-all duration-300 hover:-translate-y-2 hover:shadow-cyan-500/20 hover:border-cyan-500/50 group">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-slate-400 font-medium group-hover:text-slate-300">Cours Accessibles</h3>
+                <div class="w-10 h-10 rounded-full bg-cyan-500/20 text-cyan-400 flex justify-center items-center">
+                    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+                        </path>
+                    </svg>
+                </div>
+            </div>
+            <p class="text-4xl font-bold text-white drop-shadow-lg">{{ stats.totalCourses }}</p>
+        </div>
+
+        <!-- Average Grade -->
+        <div
+            class="bg-darkCard/60 backdrop-blur-xl border border-slate-700/50 p-6 rounded-2xl shadow-xl transform transition-all duration-300 hover:-translate-y-2 hover:shadow-emerald-500/20 hover:border-emerald-500/50 group">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-slate-400 font-medium group-hover:text-slate-300">Moyenne Globale</h3>
+                <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex justify-center items-center">
+                    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+            </div>
+            <p class="text-4xl font-bold text-white drop-shadow-lg">{{ stats.averageGrade }} <span
+                    class="text-lg text-slate-500 font-normal">/ 20</span></p>
+        </div>
+    </div>
+
+    <!-- Chart Section -->
+    <div class="bg-darkCard/60 backdrop-blur-xl border border-slate-700/50 p-6 rounded-2xl shadow-xl mt-8">
+        <h3 class="text-lg font-bold text-white mb-6">Évolution des inscriptions</h3>
+        <div class="h-80 w-full relative">
+            <canvas #enrollmentChart></canvas>
+        </div>
+    </div>
+</div>
